@@ -195,6 +195,13 @@ fieldset {
   flex: 1;
 }
 
+.slot .slot-date {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--muted);
+  margin-bottom: 1px;
+}
+
 .slot .slot-time {
   font-size: 14px;
   font-weight: 600;
