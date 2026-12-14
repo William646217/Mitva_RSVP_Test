@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Parent-Teacher Conference Sign-Up</title>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<header class="site-header">
+  <div class="mark">LE</div>
+  <div class="site-name">Lincoln Elementary — Family Portal</div>
+</header>
+
+<main>
+  <div class="card">
+    <p class="event-title">Parent-Teacher Conference Sign-Up</p>
+    <p class="event-meta">Choose one 15-minute slot with Ms. Alvarez (Room 204). You can change your slot until Dec 18.</p>
+
+    <form id="slot-form">
+      <fieldset>
+        <div class="slot">
+          <input type="radio" name="slot" id="slot-1" value="Fri, Dec 18 · 12:05–12:20 PM" />
+          <label for="slot-1" class="slot-text" style="margin:0;">
+            <span class="slot-time">Fri, Dec 18 · 12:05–12:20 PM</span>
+            <div class="slot-spots">2 open</div>
+          </label>
+        </div>
+        <div class="slot">
+          <input type="radio" name="slot" id="slot-2" value="Fri, Dec 18 · 12:20–12:35 PM" />
+          <label for="slot-2" class="slot-text" style="margin:0;">
+            <span class="slot-time">Fri, Dec 18 · 12:20–12:35 PM</span>
+            <div class="slot-spots">1 open</div>
+          </label>
+        </div>
+        <div class="slot is-full">
+          <input type="radio" name="slot" id="slot-3" value="Fri, Dec 18 · 12:35–12:50 PM" disabled />
+          <label for="slot-3" class="slot-text" style="margin:0;">
+            <span class="slot-time">Fri, Dec 18 · 12:35–12:50 PM</span>
+            <div class="slot-spots full">0 open — Full</div>
+          </label>
+        </div>
+        <div class="slot">
+          <input type="radio" name="slot" id="slot-4" value="Mon, Dec 21 · 3:00–3:15 PM" />
+          <label for="slot-4" class="slot-text" style="margin:0;">
+            <span class="slot-time">Mon, Dec 21 · 3:00–3:15 PM</span>
+            <div class="slot-spots">3 open</div>
+          </label>
+        </div>
+        <div class="slot is-full">
+          <input type="radio" name="slot" id="slot-5" value="Mon, Dec 21 · 3:15–3:30 PM" disabled />
+          <label for="slot-5" class="slot-text" style="margin:0;">
+            <span class="slot-time">Mon, Dec 21 · 3:15–3:30 PM</span>
+            <div class="slot-spots full">0 open — Full</div>
+          </label>
+        </div>
+      </fieldset>
+
+      <button type="submit" class="primary" id="confirm-btn" disabled>Confirm Sign-Up</button>
+    </form>
+  </div>
+  <footer class="site-footer">Mitva QA fixture — not a real school portal.</footer>
+</main>
+
+<script>
+  if (sessionStorage.getItem("mitva_qa_logged_in") !== "1") {
+    window.location.href = "index.html";
+  }
+
+  const radios = document.querySelectorAll('input[name="slot"]');
+  const confirmBtn = document.getElementById("confirm-btn");
+  radios.forEach((r) =>
+    r.addEventListener("change", () => {
+      confirmBtn.disabled = false;
+    })
+  );
+
+  document.getElementById("slot-form").addEventListener("submit", function (e) {
+    e.preventDefault();
+    const chosen = document.querySelector('input[name="slot"]:checked');
+    if (!chosen) return;
+    sessionStorage.setItem("mitva_qa_selected_slot", chosen.value);
+    window.location.href = "confirm.html";
+  });
+</script>
+</body>
+</html>

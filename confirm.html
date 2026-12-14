@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Sign-Up Confirmed</title>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<header class="site-header">
+  <div class="mark">LE</div>
+  <div class="site-name">Lincoln Elementary — Family Portal</div>
+</header>
+
+<main>
+  <div class="card" style="text-align:center;">
+    <div class="confirm-icon">&#10003;</div>
+    <h1 style="text-align:center;">You're signed up</h1>
+    <p class="lead" style="text-align:center;">A confirmation email has been sent to your family account.</p>
+
+    <div class="confirm-detail" style="text-align:left;">
+      <div><span class="k">Event</span>Parent-Teacher Conference</div>
+      <div><span class="k">With</span>Ms. Alvarez — Room 204</div>
+      <div><span class="k">Time</span><span id="slot-time">—</span></div>
+    </div>
+
+    <a href="slots.html" class="primary" style="background:#fff;color:#2563a6;border:1px solid #2563a6;">Change time slot</a>
+  </div>
+  <footer class="site-footer">Mitva QA fixture — not a real school portal.</footer>
+</main>
+
+<script>
+  const slot = sessionStorage.getItem("mitva_qa_selected_slot");
+  if (slot) {
+    document.getElementById("slot-time").textContent = slot;
+  }
+</script>
+</body>
+</html>

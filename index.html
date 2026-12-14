@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Family Portal — Sign In</title>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<header class="site-header">
+  <div class="mark">LE</div>
+  <div class="site-name">Lincoln Elementary — Family Portal</div>
+</header>
+
+<main>
+  <div class="card">
+    <h1>Sign in to RSVP</h1>
+    <p class="lead">Sign in with your family account to respond to "Parent-Teacher Conference Sign-Up".</p>
+
+    <div id="error" class="error-banner" style="display:none;">That email or password doesn't match our records.</div>
+
+    <form id="login-form" autocomplete="off">
+      <label for="email">Email address</label>
+      <input type="email" id="email" name="email" autocomplete="username" required />
+
+      <label for="password">Password</label>
+      <input type="password" id="password" name="password" autocomplete="current-password" required />
+
+      <button type="submit" class="primary">Sign In</button>
+    </form>
+
+    <p class="helper">Having trouble signing in? Contact your school's front office.</p>
+  </div>
+  <footer class="site-footer">Mitva QA fixture — not a real school portal.</footer>
+</main>
+
+<script>
+  const VALID_EMAIL = "qa-parent@mitva-test.dev";
+  const VALID_PASSWORD = "MitvaQA-2026!";
+
+  document.getElementById("login-form").addEventListener("submit", function (e) {
+    e.preventDefault();
+    const email = document.getElementById("email").value.trim().toLowerCase();
+    const password = document.getElementById("password").value;
+    const errorBox = document.getElementById("error");
+
+    if (email === VALID_EMAIL.toLowerCase() && password === VALID_PASSWORD) {
+      sessionStorage.setItem("mitva_qa_logged_in", "1");
+      window.location.href = "slots.html";
+    } else {
+      errorBox.style.display = "block";
+    }
+  });
+</script>
+</body>
+</html>
