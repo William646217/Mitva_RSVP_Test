@@ -63,9 +63,10 @@
 </main>
 
 <script>
-  if (sessionStorage.getItem("mitva_qa_logged_in") !== "1") {
-    window.location.href = "index.html";
-  }
+  // NOTE: the sign-in gate is intentionally disabled on this page so the
+  // slot list can be linked to directly for testing the RSVP Slot Discover
+  // engine without exercising the login flow. index.html still has the
+  // real login form for whenever that flow needs testing separately.
 
   const radios = document.querySelectorAll('input[name="slot"]');
   const confirmBtn = document.getElementById("confirm-btn");
